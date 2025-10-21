@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 5px #000;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #fff;
+      width: 0;
+      animation: typing 5s steps(40, end), blink 0.7s step-end infinite;
+      margin: 0;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      height: 100px;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 10s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-110vh); }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0.7;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    #surprise {
+      margin-top: 20px;
+      font-size: 2em;
+      color: #fff;
+      text-shadow: 2px 2px 5px #000;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+    #startBtn {
+      position: absolute;
+      font-size: 2em;
+      padding: 20px 40px;
+      background: #ff4d6d;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 10px #000;
+      transition: transform 0.2s;
+    }
+    #startBtn:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happiest Birthday Pujitha ❤️ 🎉</h1>
+  <div id="surprise">✨ Happiest Birthday to the Most Favourite Human Being ✨</div>
+  <button id="startBtn">Tap to Start 🎵</button>
+
+  <!-- Background music -->
+  <audio id="bg-music" loop>
+    <source src="https://raw.githubusercontent.com/rajib763/happy-birthday-audio/main/happy-birthday.mp3" type="audio/mpeg">
+  </audio>
+  
+  <script>
+    const music = document.getElementById("bg-music");
+    const startBtn = document.getElementById("startBtn");
+
+    // Floating balloons
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      const colors = ["#ff4d6d", "#ffcc00", "#66d9ff", "#99ff99", "#ff99cc"];
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => { balloon.remove(); }, 10000);
+    }
+
+    // Confetti fireworks
+    function createConfetti(x, y) {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        const colors = ["#ff4d6d", "#ffcc00", "#66d9ff", "#99ff99", "#ff99cc", "#ffffff"];
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = x + "px";
+        confetti.style.top = y + "px";
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        confetti.style.width = confetti.style.height = Math.random() * 8 + 4 + "px";
+        document.body.appendChild(confetti);
+        setTimeout(() => { confetti.remove(); }, 3000);
+      }
+    }
+
+    // Start surprise when button is clicked
+    startBtn.addEventListener("click", (e) => {
+      music.play().catch(err => console.log("Play blocked:", err));
+      startBtn.style.display = "none"; // hide button
+      setInterval(createBalloon, 500); // start balloons
+
+      // click anywhere to create confetti
+      document.body.addEventListener("click", (e) => {
+        createConfetti(e.clientX, e.clientY);
+      });
+    });
+
+    // Show surprise text after 6 seconds
+    setTimeout(() => {
+      document.getElementById("surprise").style.opacity = 1;
+    }, 6000);
+  </script>
+</body>
+</html>
